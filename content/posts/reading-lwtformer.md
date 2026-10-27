@@ -20,11 +20,11 @@ tags: ["论文阅读", "图像复原", "小波", "Transformer"]
 
 LWTformer 使用 U-Net 式编码器—解码器，把可学习二维小波变换嵌入降采样过程。低频近似子带保留整体字形，水平、垂直和对角高频子带提供不同方向的笔画线索。WaveDown 在缩小特征图时保存并调制这些信息，而不是只依赖普通卷积下采样。
 
-{{< paper-figure src="/images/learning-notes/lwtformer-architecture.png" alt="LWTformer 整体网络，以及 SEA 与 WaveDown 模块" caption="原论文 Figure 3：整体架构、SEA 与 WaveDown。" >}}
+{{< paper-figure src="/images/learning-notes/lwtformer-architecture.webp" alt="LWTformer 整体网络，以及 SEA 与 WaveDown 模块" caption="原论文 Figure 3：整体架构、SEA 与 WaveDown。" width="1600" height="1012" >}}
 
 空间增强注意力 SEA 负责整体结构，带小波门控的 WACGA 则利用不同子带增强局部细节。两类模块与前馈网络交替工作；训练目标同时考虑像素、频域和感知层面的差异。
 
-{{< paper-figure src="/images/learning-notes/lwtformer-wacga.png" alt="LWTformer 中 WACGA 小波门控注意力模块的内部结构" caption="原论文 Figure 4：WACGA 如何使用不同频带。" >}}
+{{< paper-figure src="/images/learning-notes/lwtformer-wacga.webp" alt="LWTformer 中 WACGA 小波门控注意力模块的内部结构" caption="原论文 Figure 4：WACGA 如何使用不同频带。" width="1600" height="630" >}}
 
 ## 读完留下的理解
 

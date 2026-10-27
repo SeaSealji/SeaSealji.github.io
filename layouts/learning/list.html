@@ -6,7 +6,7 @@
 </header>
 
 <section class="shell learning-page" aria-label="按日期排列的学习记录">
-  {{ $entries := site.Data.learning.entries }}
+  {{ $entries := hugo.Data.learning.entries }}
   {{ if $entries }}
     <p class="learning-page-note">一条标题就够；有链接或几句感受，再顺手添上。最近的记录排在前面。</p>
     <div class="learning-timeline">

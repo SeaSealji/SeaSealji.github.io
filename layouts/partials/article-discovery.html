@@ -1,0 +1,44 @@
+{{ $current := . }}
+{{ $posts := where site.RegularPages.ByDate.Reverse "Section" "posts" }}
+{{ $posts = where $posts "Params.learning_note" "ne" true }}
+{{ $newer := false }}
+{{ $older := false }}
+
+{{ range $index, $post := $posts }}
+  {{ if eq $post.RelPermalink $current.RelPermalink }}
+    {{ if gt $index 0 }}{{ $newer = index $posts (sub $index 1) }}{{ end }}
+    {{ if lt (add $index 1) (len $posts) }}{{ $older = index $posts (add $index 1) }}{{ end }}
+  {{ end }}
+{{ end }}
+
+{{ if or $newer $older }}
+<nav class="article-pagination" aria-label="文章翻页">
+  {{ with $newer }}
+    <a class="article-pagination-link article-pagination-newer" href="{{ .RelPermalink }}"><span>← 上一篇</span><strong>{{ .Title }}</strong></a>
+  {{ else }}<span></span>{{ end }}
+  {{ with $older }}
+    <a class="article-pagination-link article-pagination-older" href="{{ .RelPermalink }}"><span>下一篇 →</span><strong>{{ .Title }}</strong></a>
+  {{ end }}
+</nav>
+{{ end }}
+
+{{ with index $current.Params.categories 0 }}
+  {{ $category := . }}
+  {{ $related := where $posts "RelPermalink" "ne" $current.RelPermalink }}
+  {{ $related = where $related "Params.categories" "intersect" (slice $category) }}
+  {{ $related = first 3 $related }}
+  {{ if $related }}
+  <section class="article-related" aria-labelledby="article-related-title">
+    <div class="article-related-heading"><p class="kicker">KEEP READING</p><h2 id="article-related-title">继续阅读</h2></div>
+    <div class="article-related-grid">
+      {{ range $related }}
+      <a class="article-related-card" href="{{ .RelPermalink }}">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        <strong>{{ .Title }}</strong>
+        <span>阅读全文 →</span>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+{{ end }}

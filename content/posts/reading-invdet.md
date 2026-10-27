@@ -20,7 +20,7 @@ tags: ["论文阅读", "红外图像", "小目标检测", "可逆网络"]
 
 InvDet 在浅层使用 HaarDownsample 和可逆块，让中间表示可以沿逆路径重建输入；深层则继续使用普通卷积块提取语义。训练时，从可逆 latent 进入逆重建路径，用重建误差检查信息保留情况。TARM 在这条路径上调制目标相关的低频与高频信息，GCTM 依据目标框几何和红外灰度一致性产生像素权重，让重建更关注目标区域。
 
-{{< paper-figure src="/images/learning-notes/invdet-architecture.png" alt="InvDet 可逆编码器、目标感知重建与检测分支的整体架构" caption="原论文 Figure 2：可逆编码、目标感知重建和检测路径。" >}}
+{{< paper-figure src="/images/learning-notes/invdet-architecture.webp" alt="InvDet 可逆编码器、目标感知重建与检测分支的整体架构" caption="原论文 Figure 2：可逆编码、目标感知重建和检测路径。" width="1600" height="1081" >}}
 
 检测与重建使用分开的优化更新，避免重建梯度直接干扰检测。推理时不再运行逆重建路径，只保留检测分支。
 

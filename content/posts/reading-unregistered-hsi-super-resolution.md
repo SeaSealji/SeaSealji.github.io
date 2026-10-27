@@ -20,7 +20,7 @@ tags: ["论文阅读", "高光谱", "超分辨率", "图像配准"]
 
 这篇论文把高光谱图像拆成两部分：描述材料光谱的端元，以及描述各材料空间分布的丰度。未配准主要影响空间对应关系，因此方法先从上采样的 LR-HSI 中用 SVD 得到端元和初始丰度，让 RGB 参考图像主要帮助细化丰度图，而不是直接生成全部光谱波段。
 
-{{< paper-figure src="/images/learning-notes/uaf-architecture.png" alt="未配准高光谱超分辨率模型的整体架构及 CFDA、SCACA、SCMF 模块" caption="原论文 Figure 3：整体架构与三个关键模块。" >}}
+{{< paper-figure src="/images/learning-notes/uaf-architecture.webp" alt="未配准高光谱超分辨率模型的整体架构及 CFDA、SCACA、SCMF 模块" caption="原论文 Figure 3：整体架构与三个关键模块。" width="1600" height="911" >}}
 
 丰度网络是多尺度编码器—解码器。CFDA 在特征层粗到细地聚合未配准的 RGB 信息；SCACA 让参考结构参与丰度的空间、通道注意力；SCMF 在解码时动态融合不同尺度的特征。最后用固定端元混合预测的丰度残差，并加回上采样 LR-HSI，得到高分辨率高光谱图像。
 

@@ -6,7 +6,7 @@
 </header>
 <section class="shell listing{{ if eq .Title "美剧电影推荐" }} listing-film{{ end }}{{ if eq .Title "生活" }} listing-life{{ end }}">
   {{ if eq .Title "美剧电影推荐" }}
-    {{ range site.Data.film_recommendations }}
+    {{ range hugo.Data.film_recommendations }}
       <section class="recommendation-section" aria-labelledby="recommendations-{{ .slug }}">
         <div class="recommendation-heading">
           <div><p class="kicker">{{ .kicker }}</p><h2 id="recommendations-{{ .slug }}">{{ .title }}</h2></div>

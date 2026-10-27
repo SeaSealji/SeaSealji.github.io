@@ -20,7 +20,7 @@ tags: ["论文阅读", "图像复原", "Transformer", "注意力机制"]
 
 Restormer 使用四层 U-Net 式编码器—解码器，核心块由 MDTA 和 GDFN 组成。MDTA 先通过点卷积与深度卷积把局部信息写入 `Q/K/V`，再把注意力关系转到通道轴，计算较小的 `C × C` 相关矩阵。它不是忽略空间，而是先在空间上提取局部结构，再以通道关系聚合全局上下文。
 
-{{< paper-figure src="/images/learning-notes/restormer-architecture.png" alt="Restormer 编码器解码器架构，以及 MDTA 和 GDFN 模块" caption="原论文 Figure 2：整体网络与 MDTA、GDFN 结构。" >}}
+{{< paper-figure src="/images/learning-notes/restormer-architecture.webp" alt="Restormer 编码器解码器架构，以及 MDTA 和 GDFN 模块" caption="原论文 Figure 2：整体网络与 MDTA、GDFN 结构。" width="1600" height="764" >}}
 
 GDFN 则替代普通逐像素前馈网络：两条含深度卷积的分支分别产生特征与门控，逐元素相乘后再投影回原通道。网络还使用尺度变化、跳跃连接和顶层细化模块，让深层上下文与浅层细节重新汇合。
 

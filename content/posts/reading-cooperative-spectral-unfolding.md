@@ -20,11 +20,11 @@ CASSI 把三维高光谱图像压缩成二维测量，重建本来就是一个�
 
 CRSDUN 把光谱重建和语义分割写进同一个可展开的优化过程。它使用一个可学习的光谱字典，把像素光谱与类别系数联系起来；每个阶段都交替更新两类变量。重建步骤结合 CASSI 测量一致性、上一阶段的光谱估计和当前语义图；分割步骤则读取新的重建结果，用 LISTA 式软阈值更新类别表示。
 
-{{< paper-figure src="/images/learning-notes/crsdun-architecture.png" alt="CRSDUN 光谱重建与语义分割协同展开的整体架构" caption="原论文 Figure 3：重建与分割交替更新的整体流程。" >}}
+{{< paper-figure src="/images/learning-notes/crsdun-architecture.webp" alt="CRSDUN 光谱重建与语义分割协同展开的整体架构" caption="原论文 Figure 3：重建与分割交替更新的整体流程。" width="1600" height="756" >}}
 
 两个近端网络使用 CAT 处理特征。在其中，CASTA 用语义特征初始化对象级 super-token，再聚合高光谱像素信息并反馈到像素域。这样交换发生在多个展开阶段，而不是最终输出前做一次拼接。训练时各阶段同时受到重建与分割目标的监督，推理时只需要测量和成像系统信息。
 
-{{< paper-figure src="/images/learning-notes/crsdun-casta.png" alt="CRSDUN 的 CAT 与 CASTA 模块，展示光谱和语义特征交互" caption="原论文 Figure 4：CAT 与 CASTA 跨任务交互模块。" >}}
+{{< paper-figure src="/images/learning-notes/crsdun-casta.webp" alt="CRSDUN 的 CAT 与 CASTA 模块，展示光谱和语义特征交互" caption="原论文 Figure 4：CAT 与 CASTA 跨任务交互模块。" width="1600" height="783" >}}
 
 ## 读完留下的理解
 

@@ -110,10 +110,3 @@ summaryLength = 96
   pageRef = '/categories/项目'
   parent = 'categories'
   weight = 4
-
-[[menus.main]]
-  name = '随笔'
-  identifier = 'essay'
-  pageRef = '/categories/随笔'
-  parent = 'categories'
-  weight = 5

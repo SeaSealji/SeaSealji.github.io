@@ -20,11 +20,11 @@ tags: ["论文阅读", "高光谱", "超分辨率", "扩散模型"]
 
 方法先将 LR-HSI 上采样，再与 HR-MSI 拼接，得到一个已经包含两种观测信息的起点。目标 HR-HSI 与这个起点之间的差异被视为多模态残差。扩散过程围绕这段残差进行，而不是从完全无关的高斯噪声重新生成整幅图像。
 
-{{< paper-figure src="/images/learning-notes/emr-diff-architecture.png" alt="EMR-Diff 整体架构，展示多模态残差、边缘感知噪声与反向去噪流程" caption="原论文 Figure 2：EMR-Diff 的整体流程。" >}}
+{{< paper-figure src="/images/learning-notes/emr-diff-architecture.webp" alt="EMR-Diff 整体架构，展示多模态残差、边缘感知噪声与反向去噪流程" caption="原论文 Figure 2：EMR-Diff 的整体流程。" width="1600" height="744" >}}
 
 HR-MSI 经过 Sobel 算子提取边缘，再用边缘强度调制噪声：结构变化明显的位置获得更强的训练扰动。反向网络 BAF-UNet 分成两路，一路处理当前扩散状态，另一路持续提供上采样 LR-HSI 与 HR-MSI 的条件信息；多尺度特征在去噪过程中交互。训练阶段需要真值 HR-HSI 构造目标与监督，推理阶段则只使用观测图像及其条件。
 
-{{< paper-figure src="/images/learning-notes/emr-diff-baf-unet.png" alt="EMR-Diff 的 BAF-UNet 双分支多尺度去噪网络结构" caption="原论文 Figure 4：BAF-UNet 的双分支结构。" >}}
+{{< paper-figure src="/images/learning-notes/emr-diff-baf-unet.webp" alt="EMR-Diff 的 BAF-UNet 双分支多尺度去噪网络结构" caption="原论文 Figure 4：BAF-UNet 的双分支结构。" width="1183" height="1600" >}}
 
 ## 读完留下的理解
 

@@ -10,8 +10,13 @@
   </header>
   <div class="prose">{{ .Content }}</div>
   {{ if .Params.showSteam }}{{ partial "steam-games.html" . }}{{ end }}
-  {{ if .Params.learning_note }}<footer class="article-footer"><a href="{{ "learning/" | relURL }}">← 返回学习日记</a></footer>{{ else }}{{ with .Params.tags }}
-  <footer class="article-footer"><span>文章标签</span><div>{{ range . }}<a href="{{ (printf "/tags/%s/" .) | relURL }}">#{{ . }}</a>{{ end }}</div></footer>
-  {{ end }}{{ end }}
+  {{ if .Params.learning_note }}
+    <footer class="article-footer"><a href="{{ "learning/" | relURL }}">← 返回学习日记</a></footer>
+  {{ else }}
+    {{ with .GetTerms "tags" }}
+      <footer class="article-footer"><span>文章标签</span><div>{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div></footer>
+    {{ end }}
+    {{ partial "article-discovery.html" . }}
+  {{ end }}
 </article>
 {{ end }}
