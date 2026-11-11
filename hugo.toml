@@ -50,7 +50,7 @@ summaryLength = 96
   weight = 1
 
 [[menus.main]]
-  name = '应用分享'
+  name = '推荐清单'
   identifier = 'app-sharing'
   pageRef = '/recommendations'
   parent = 'recommendations'
