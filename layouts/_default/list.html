@@ -24,7 +24,7 @@
                 <h3><a href="{{ .link }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a></h3>
                 <p class="recommendation-english">{{ .english }}</p>
                 <p class="recommendation-description">{{ .description }}</p>
-                <a class="read-more recommendation-link" href="{{ .link }}" target="_blank" rel="noopener noreferrer">查看本季详情 <span>↗</span></a>
+                <a class="read-more recommendation-link" href="{{ .link }}" target="_blank" rel="noopener noreferrer">{{ .link_text | default "查看本季详情" }} <span>↗</span></a>
               </div>
               <span class="recommendation-index" aria-hidden="true">{{ .code }}</span>
             </article>
