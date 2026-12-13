@@ -2,17 +2,29 @@
 # 日期使用引号，链接建议使用完整的 https:// 地址。
 # 以下条目根据本地论文笔记的 read_date、文章日期和 Git 提交日期整理，供审核。
 entries:
+  - date: "2026-12-13"
+    title: "完成 Berlin 遥感掉点根因诊断与 PG-RAM-S2 光谱子空间锚定单种子验证"
+    note: "通过 Berlin 8×8 混淆矩阵、南北空间域分解与控制探针，定位 EnMAP 244 波段强共线性噪声与空间块过拟合为掉点根因；实现训练集零泄漏特征分解热启动的 SpectralSubspaceAnchoredStem（subspace_dim=30，0.77M 参数），单种子（seed=42，50 epochs）验证 Best OA 升至 77.28%、Final OA 75.67%（较未投影 244 波段 66.04±1.98% 提升 11.24%），超过 ExViT 与 DFINet 并逼近 S2ENet（77.97±0.91%）；目前仅为单种子初步验证，多种子复现仍在进行中。"
+
+  - date: "2026-12-12"
+    title: "完成 SF-Bridge V4.1 全套 6 张论文科研图与模型总结文档"
+    note: "基于冻结 Test 2021–2024 原始 JSON 与远程二维推理，完成视觉优先极简架构图（Fig. 1）、帕累托与分时效/先验与径向 PSD/消融与留出 TAS 泛化/热浪校准与效率前沿（Figs. 2–5）以及黑潮与零样本塔斯曼海 MHW 二维空间案例图（Fig. 6），并整理归档方法创新与结果边界总结文档（docs/sf_bridge_summary.md）；同时完成 Val (2020) 采样器扫描与 V4.2-A/B 调优代码并启动远程训练，新调优结果待验证。"
+
+  - date: "2026-12-11"
+    title: "完成多源遥感分类 PG-RAM-S2 在 Augsburg 与 Berlin 的跨传感器基准评测"
+    note: "在无泄漏协议下完成两套 HSI+PolSAR 基准：Augsburg（180 波段 + 4 通道 SAR）完成 6 个基线与 3 种子 PG-RAM-S2，关闭云影负偏置增强后端到端 0.79M 模型 Best OA 达 92.82±0.30%（clean，AA 70.71±2.24%）与 92.82±0.07%（rg，Final OA 92.11±0.33%），与最强基线 DFINet（92.84±0.74%）持平且跨种子方差更低，领先 S2ENet（91.83±0.19%）与 ExViT（89.56±0.80%）；Berlin（244 波段 + 4 通道 SAR）完成 5 个基线与 3 种子未投影 PG-RAM-S2 RG（66.04±1.98%），暴露出高维波段退化问题。"
+
   - date: "2026-12-11"
     title: "完成 GeoCov-CRPS 论文审核修订与 ICLR 模板适配"
     note: "补齐补充诊断与可编辑架构图（SVG/Draw.io/PPTX），完成全流程审稿与原始 JSON 数字交叉审计，修复全部 P0/P1 问题并适配官方 ICLR LaTeX 模板与公开匿名仓库结构；正式投稿 2027 年版式前仍需替换为届时官方样式文件。"
 
   - date: "2026-12-11"
     title: "完成多源遥感分类 PG-RAM-S2 在 Houston2013 的无泄漏基准与消融"
-    note: "按官方空间不相交划分（训练集内拟合标准化/PCA、100 epochs）完成对比与 A1–A6 消融：端到端 144 波段 PG-RAM-S2（0.79M 参数）3 种子 Best OA 91.62±0.29%、Final OA 91.37±0.36%，云影区 shOA 66.17±0.69%（较 DFINet 58.54±4.62% 高 7.63%），并产出 5 张分析图；沥青道路三类精度仍弱于 DFINet，跨传感器 Augsburg 验证尚在训练与初步检验阶段。"
+    note: "按官方空间不相交划分（训练集内拟合标准化/PCA、100 epochs）完成对比与 A1–A6 消融：端到端 144 波段 PG-RAM-S2（0.79M 参数）3 种子 Best OA 91.62±0.29%、Final OA 91.37±0.36%，云影区 shOA 66.17±0.69%（较 DFINet 58.54±4.62% 高 7.63%），并产出 5 张分析图；沥青道路三类精度仍弱于 DFINet。"
 
   - date: "2026-12-11"
     title: "完成 OISST 单阶段结构函数布朗桥 SF-Bridge V4.1 的 SOTA 同口径评测"
-    note: "在统一冻结协议（Test 2021–2024 四海区含留出 TAS、M=20、8 NFE）下对比 14 组模型：单阶段 SF-Bridge V4.1 的 Macro CRPS 0.2396、RMSE 0.4708°C、留出 TAS CRPS 0.2235，优于同容量 RectifiedFlowCast（0.2464）、PyramidFlowCast（0.2494）和二阶段 DiffCast（0.2480）；集合离散度 SSR（0.727）与热浪尾部指标略保守于二阶段 ECTB Full（0.894），新增 PreDiff/CasCast 对照仍在远程评估中。"
+    note: "在统一冻结协议（Test 2021–2024 四海区含留出 TAS、M=20）下补齐 Earthformer、AFNO、PreDiff（8/20 NFE）与 CasCast（8/20 NFE）共 16 组模型同口径对比：单阶段 8-NFE SF-Bridge V4.1 的 Macro CRPS 0.2396、RMSE 0.4708°C、留出 TAS CRPS 0.2235，优于包括 CasCast 20-NFE（0.2456 / 0.4844°C）、RectifiedFlowCast（0.2464）与 PreDiff 20-NFE（0.2469）在内的全部外部基线；高频功率谱锐度弱于 CasCast 20-NFE（log-PSD 0.2514 vs. 0.2169），集合离散度 SSR（0.727）仍略保守于二阶段 ECTB Full（0.894）。"
 
   - date: "2026-12-10"
     title: "完成基于动态 Mamba 的多源遥感图像分类开题方案与答辩材料"
