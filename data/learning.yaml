@@ -2,6 +2,22 @@
 # 日期使用引号，链接建议使用完整的 https:// 地址。
 # 以下条目根据本地论文笔记的 read_date、文章日期和 Git 提交日期整理，供审核。
 entries:
+  - date: "2026-12-15"
+    title: "完成海温预测架构 AdvectHyena3D V2 零泄漏实现与 Val 2020 单种子对比"
+    note: "完成 st_vit3_sst 主线 A/B 与第二轮 AdvectHyena3D V2 架构实现，通过带径向速度上限与海岸屏障的递归半拉格朗日平流，在 test_advect_v2.py（7/7 通过）验证跨岸壁泄漏率为 0%（对比一轮 B3 为 0.87%）。在 0.25° Val 2020（KE/NEP/SCS）单种子（seed=42）对比中，V2_DriftDisp（994,387 参数）rmse=0.53063°C、hf_acc=0.48134、ss_vs_persistence=0.1224、grad=0.19484°C，V2_SymBlur（993,809 参数）rmse=0.53103°C、hf_rmse=0.14923°C、hf_acc=0.48576，均优于 A4（rmse=0.53581°C）与 B3（rmse=0.53716°C）。目前仅完成单种子 Val 2020 训评，V2 配对 block-bootstrap 与机制审计尚待完成，TAS 与 Test 2021–2024 尚未评估。"
+
+  - date: "2026-12-14"
+    title: "完成本地 Codex 6.3-Astra 对比评审 MCP 服务与 Antigravity 插件搭建"
+    note: "构建零外部依赖 Node.js Stdio MCP 服务 codex-reviewer-mcp（src/server.mjs、src/codex.mjs、src/schemas.mjs、src/tools.mjs）并安装全局 Antigravity 插件 codex-reviewer，提供 7 个强制 read-only 沙盒与持久化会话的工具。mock CLI 单元测试 6/6 通过，codex_health_check 正常；首次调用 gpt-6.3-astra 对自身代码实跑独立评审（rev_20261214111156_7add89）返回 request_changes，定位出全局 AGENTS.md 模型限制冲突与 300s 同步超时风险待修复。"
+
+  - date: "2026-12-14"
+    title: "完成 SF-Bridge V4.2 验证集超参调优与冻结测试集验收"
+    note: "基于 Val 2020 完成采样器扫描并选定 SF-Bridge V4.2-A（40 epochs，base_ch=64，best_ep=29，sigma_b=0.78，wavelet_weight=0.50，nll_weight=0.15，boundary_u1_prob=0.20，ema_decay=0.995）与 DBIM 启发式低扰动调度（8 NFE、M=20）。在冻结 Test 2021–2024 集上，旗舰组（rho_sde=0.25，noise_scale=1.20）Macro CRPS 降至 0.2352（优于 V4.1 的 0.2396、ECTB Full 的 0.2399 与 20-NFE CasCast 的 0.2456），RMSE=0.4712°C，SSR 升至 0.841（V4.1 为 0.727），PSD=0.2421，Det AUC=0.889，留出 TAS CRPS=0.2198 / RMSE=0.4280°C；平衡组（0.25/1.12）CRPS=0.2359、RMSE=0.4693°C、SSR=0.786，并已更新 docs/sf_bridge_summary.md（commit 757e1bf）。"
+
+  - date: "2026-12-14"
+    title: "完成《基于动态 Mamba 的多源遥感图像分类》毕业论文 LaTeX 工程与全文通读稿"
+    note: "完成六章完整 LaTeX 论文工程（thesis/main.tex、chapters/*.tex、39 条已核对文献的 refs.bib，约 3.2 万中文字数，含 35 个公式、20 张表、7 张图与 2 个算法）、Overleaf 打包文件 thesis/毕业论文_Overleaf工程包.zip、README_OVERLEAF.md 及同步 11.3 万字符通读稿，静态检查 0 报错。因本地未安装 xelatex，尚待上传 Overleaf 编译 PDF 并补充封面个人信息及 Berlin Sub30 多种子验证。"
+
   - date: "2026-12-13"
     title: "完成 Berlin 遥感掉点根因诊断与 PG-RAM-S2 光谱子空间锚定单种子验证"
     note: "通过 Berlin 8×8 混淆矩阵、南北空间域分解与控制探针，定位 EnMAP 244 波段强共线性噪声与空间块过拟合为掉点根因；实现训练集零泄漏特征分解热启动的 SpectralSubspaceAnchoredStem（subspace_dim=30，0.77M 参数），单种子（seed=42，50 epochs）验证 Best OA 升至 77.28%、Final OA 75.67%（较未投影 244 波段 66.04±1.98% 提升 11.24%），超过 ExViT 与 DFINet 并逼近 S2ENet（77.97±0.91%）；目前仅为单种子初步验证，多种子复现仍在进行中。"
